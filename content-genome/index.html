@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Genome · 内容基因组系统</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ================= TOPBAR ================= -->
+<header class="topbar">
+  <div class="brand">
+    <div class="dot"></div>
+    <b>CONTENT GENOME</b>
+    <span>·  内容基因组系统</span>
+  </div>
+  <nav>
+    <button data-target="sec-pipeline" class="active">Pipeline</button>
+    <button data-target="sec-a1">A1 仓库</button>
+    <button data-target="sec-a2">A2 基因</button>
+    <button data-target="sec-a3">A3 考古</button>
+    <button data-target="sec-a4">A4 演化</button>
+    <button data-target="sec-a5">A5 机会</button>
+    <button data-target="sec-a6">A6 创作</button>
+    <button data-target="sec-a7">A7 预测</button>
+    <button data-target="sec-report">最终报告</button>
+  </nav>
+  <div class="actions">
+    <button class="btn" id="btn-play">▶ 自动演示</button>
+    <button class="btn primary" id="btn-export">↓ 导出报告</button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="kicker">A WorkBuddy multi-agent system · 2026 参赛 Demo</div>
+  <h1>不是帮你写内容，<br>是替你<em>读懂</em>你自己的内容基因。</h1>
+  <p class="lede">Content Genome 是一套由 7 个 AI Agent 组成的内容创作系统。从素材库构建、基因提取、历史考古、规律演化、机会发现，到内容生产、效果预测——一条流水线让创作者把过去三年的所有作品，变成未来三年的内容资产。</p>
+  <div class="meta" id="hero-meta"></div>
+</section>
+
+<!-- ================= PIPELINE ================= -->
+<section class="section" id="sec-pipeline">
+  <div class="section-head">
+    <div class="title">
+      <span class="num">PIPELINE</span>
+      <h2>7-Agent 协作流水线</h2>
+    </div>
+    <div class="sub">点击任意 Agent 查看其工作面板；点击右上「自动演示」可观看完整流程。所有 Agent 共享同一份知识库，并随新内容持续更新基因画像。</div>
+  </div>
+
+  <div class="pipeline" id="pipeline"></div>
+
+  <div class="pipeline-controls">
+    <div class="stage-label" id="stage-label">A1 · Content Collector</div>
+    <div class="progress"><div id="progress-bar" style="width:14%"></div></div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--ink-dim);letter-spacing:.1em">SHARED KNOWLEDGE BASE · LIVE</div>
+  </div>
+
+  <!-- Detail panels mounted here -->
+  <div class="detail-wrap">
+
+    <!-- ============== A1 ============== -->
+    <div class="panel detail-panel" id="sec-a1">
+      <h3>① Content Collector — 你的素材库已自动建好</h3>
+      <div class="desc">已自动采集 7 个平台的 412 篇历史内容，按主题、平台、时间、互动表现建立统一索引，可被后续 Agent 跨内容检索。</div>
+      <div class="hero meta" style="padding:0;margin-bottom:24px"><div class="meta" id="repo-summary" style="margin-top:0;border-radius:14px"></div></div>
+      <div class="repo-grid" id="repo-grid"></div>
+    </div>
+
+    <!-- ============== A2 ============== -->
+    <div class="panel detail-panel hidden" id="sec-a2">
+      <h3>② Genome Extraction — 你的内容基因画像</h3>
+      <div class="desc">从 412 篇内容中提取 8 维度基因指纹、7 个高频主题、5 条招牌动作（Signature Moves），以及一份语气指纹。</div>
+      <div class="genome-grid">
+        <div>
+          <div class="dim-list" id="genome-dims"></div>
+          <div style="margin-top:32px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ink-dim);text-transform:uppercase;margin-bottom:14px">High-Lift Themes</div>
+          <div class="themes" id="genome-themes"></div>
+        </div>
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ink-dim);text-transform:uppercase;margin-bottom:14px">Voice Print · 语气指纹</div>
+          <div id="voice-radar" style="display:flex;justify-content:center;padding:8px 0"></div>
+          <div style="font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ink-dim);text-transform:uppercase;margin:24px 0 14px">Signature Moves · 招牌动作</div>
+          <ul class="signature" id="genome-signature"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== A3 ============== -->
+    <div class="panel detail-panel hidden" id="sec-a3">
+      <h3>③ Content Archaeology — 互联网内容考古</h3>
+      <div class="desc">扫描全网过去 10 年内容生命周期，识别哪些话题正在沉睡、哪些正在复活、哪些将永远长青——按 Revival Score 排序。</div>
+      <div class="arch-row" id="arch-grid"></div>
+    </div>
+
+    <!-- ============== A4 ============== -->
+    <div class="panel detail-panel hidden" id="sec-a4">
+      <h3>④ Pattern Evolution — 规律演化报告</h3>
+      <div class="desc">用你的 Genome × 全网考古做时间对照，找出三类规律：哪些仍在生效、哪些已经失效、哪些正在重新出现。</div>
+      <div class="evo-grid">
+        <div class="evo-col still"><h4>▲ 仍在生效 · Still Working</h4><div id="evo-still"></div></div>
+        <div class="evo-col fade"><h4>▼ 已经失效 · Fading</h4><div id="evo-fade"></div></div>
+        <div class="evo-col reemerge"><h4>↻ 正在重生 · Re-emerging</h4><div id="evo-reemerge"></div></div>
+      </div>
+    </div>
+
+    <!-- ============== A5 ============== -->
+    <div class="panel detail-panel hidden" id="sec-a5">
+      <h3>⑤ Opportunity Discovery — 未来 12 个月机会地图</h3>
+      <div class="desc">综合 Genome 匹配度 × 复活势能 × 当前热度 × 竞争密度，输出 6 个可立即开工的选题，每个都附带平台/时段/受众建议。</div>
+      <div class="opp-grid" id="opp-grid"></div>
+    </div>
+
+    <!-- ============== A6 ============== -->
+    <div class="panel detail-panel hidden" id="sec-a6">
+      <h3>⑥ Content Creator — 按你的基因生成多版本草稿</h3>
+      <div class="desc">仅针对 A5 筛选出的机会 O1「超级个体 × AI 协作方法论」生成，严格沿用你的语言风格、表达节奏与价值观，避免模板化。</div>
+      <div class="drafts-tabs" id="draft-tabs"></div>
+      <div class="draft-doc" id="draft-doc"></div>
+    </div>
+
+    <!-- ============== A7 ============== -->
+    <div class="panel detail-panel hidden" id="sec-a7">
+      <h3>⑦ Impact Simulation — 传播效果预测</h3>
+      <div class="desc">基于 412 篇历史数据训练的预测模型，给出 P50/P90 区间预估、互动质量评分、热度衰减曲线和长期价值判断。</div>
+      <div class="forecast-grid">
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ink-dim);text-transform:uppercase;margin-bottom:8px">Metric Forecast · 指标预测</div>
+          <div style="font-size:11px;color:var(--ink-faint);margin-bottom:14px">
+            <span style="display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:2px;vertical-align:middle"></span> P50 中位预估
+            <span style="display:inline-block;width:10px;height:10px;background:rgba(196,242,92,0.25);border-radius:2px;vertical-align:middle;margin-left:14px"></span> P90 上限
+            <span style="display:inline-block;width:10px;height:10px;background:var(--ink-faint);border-radius:2px;vertical-align:middle;margin-left:14px"></span> 历史均值
+          </div>
+          <div id="forecast-metrics"></div>
+        </div>
+        <div>
+          <div class="lifecycle-card">
+            <h5>Quality Score · 互动质量</h5>
+            <div id="quality-ring"></div>
+            <div style="text-align:center;font-size:12px;color:var(--ink-dim);margin-top:-4px">综合点赞率 / 收藏率 / 评论深度 / 转发链路</div>
+          </div>
+          <div class="lifecycle-card" style="margin-top:14px">
+            <h5>Lifecycle Heat Curve · 热度生命周期</h5>
+            <div id="lifecycle-curve"></div>
+            <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:11px;color:var(--ink-dim)">
+              <span>长期价值：<span id="ltv-text" style="color:var(--accent)"></span></span>
+              <span>模型置信度：<span id="confidence-text" style="color:var(--accent-2)"></span></span>
+            </div>
+            <ul class="risk-list" id="risk-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FINAL REPORT ================= -->
+<section class="section" id="sec-report">
+  <div class="section-head">
+    <div class="title">
+      <span class="num">FINAL</span>
+      <h2>《Content Genome Report》— 创作者的内容资产护照</h2>
+    </div>
+    <div class="sub">一份系统输出的最终交付：从画像到机会到草稿到预测，构成可持续迭代的内容生产机制。</div>
+  </div>
+
+  <div class="report-cover">
+    <div class="left">
+      <h2>把过去的每一篇内容，<br>变成<em>未来的复利资产</em>。</h2>
+      <p>Content Genome Report 不是数据看板，而是一套创作者的"内容 DNA 体检报告"。它告诉你：你的内容真正擅长什么、你过去的哪些规律仍然奏效、哪些已经失效、哪些正在被时代重新需要——以及你现在最该写什么。</p>
+      <p>报告会随你每发布一篇新内容自动更新基因画像，让创作系统持续学习，而不是一次性结论。</p>
+      <div class="meta">
+        <span>VERSION 2026.06</span>
+        <span>·</span>
+        <span>POWERED BY WORKBUDDY</span>
+        <span>·</span>
+        <span>7 AGENTS · 1 KNOWLEDGE BASE</span>
+      </div>
+    </div>
+    <div class="toc">
+      <h6>Table of Contents</h6>
+      <ol>
+        <li>内容基因画像（8 维 + 语气指纹）</li>
+        <li>历史内容考古分析（10 话题 × 10 年）</li>
+        <li>长期有效规律（4 条招牌动作）</li>
+        <li>已失效规律（4 条需淘汰）</li>
+        <li>新机会地图（6 个可立即开工选题）</li>
+        <li>推荐创作主题（含平台 / 时段 / 受众）</li>
+        <li>AI 生成内容（3 个版本草稿）</li>
+        <li>传播效果预测（含长期价值与风险）</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div>© 2026 Content Genome · A WorkBuddy Multi-Agent Demo</div>
+  <div>BUILT FOR CREATORS WHO TREAT THEIR ARCHIVE AS A LIVING SYSTEM</div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
